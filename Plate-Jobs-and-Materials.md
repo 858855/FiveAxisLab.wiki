@@ -1,3 +1,13 @@
+## Automatic bead limits (0.4.1)
+
+In **Plate / tools → Tools and nozzles**, changing the installed nozzle diameter auto-fills both minimum height and width with half the diameter and both maxima with twice the diameter. A **0.8 mm** nozzle gives **0.4–1.6 mm**; a **0.6 mm** nozzle gives **0.3–1.2 mm**.
+
+All four fields remain editable. Turn off **Auto-fill bead limits when nozzle diameter changes** to retain custom limits through later diameter changes. Turn it on again to restore the calculated values. The preference and edited limits are saved per physical tool in projects and machine profiles. Opening an older project or switching tools preserves the stored limits. A diameter change still clears the CAD/TCP calibration confirmation.
+
+![Automatic nozzle limits](https://raw.githubusercontent.com/858855/FiveAxisLab/main/examples/reports/nozzle-limits-auto.png)
+
+[0.4.1 release evidence](https://github.com/858855/FiveAxisLab/blob/main/docs/RELEASE_0_4_1.md) · [Downloads](https://github.com/858855/FiveAxisLab/releases)
+
 # Plate jobs, materials and installed tools (0.4.0)
 
 Open **Plate / tools** to enable the plate workflow. Projects contain stable object, material and physical-tool IDs. Choose **Layer-by-layer** or **Complete objects**. Drag the object IDs into a manual order, or enable bounded automatic order search. Slicing does not rearrange object placement.
