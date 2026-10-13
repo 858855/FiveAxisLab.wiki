@@ -1,5 +1,14 @@
 # Printer settings and machine setup
 
+## STEP solid rejected as an open mesh
+
+The error **Volume slicing requires a closed manifold mesh; repair boundary edges first** could be caused by duplicate vertices along imported CAD face seams, even when the STEP body was a closed solid. The **0.4.3 source revision** stitches coincident seams in both collision/part and rendering meshes at 0.0000001 mm numerical precision. Earlier saved STEP projects receive the same normalization during volume meshing; their saved source geometry and painting IDs are preserved. Run **Slice + validate** again after updating.
+
+This does not fill missing faces or close gaps at the STEP tessellation tolerance. If boundary or non-manifold edges remain after stitching, repair the source CAD solid or mesh; the error now lists both edge counts. Changing linear deflection is not a hole-repair operation.
+
+Closed boxes, cylinders and curved pipe segments, nested/repeated assemblies, inch units, cached imports and legacy project round trips passed regression tests. Direct STEP meshes were sliced in XYZ, rotary-bed and tilting-head modes. Missing faces and real narrow gaps remained blocked. [Fix and validation evidence](https://github.com/858855/FiveAxisLab/blob/49da1b5bb788a7e3ad91bb60b5a72da9a6d41bf3/docs/RELEASE_0_4_3.md).
+
+
 Open **Machine setup** from the top bar or Machine menu. The editor follows the supplied Orca printer-settings layout: a profile name, save/load buttons, search, an Advanced switch, and underlined tabs. English labels and the existing machine configuration are used; the Bambu example values and proprietary scripts in the screenshots are not installed as printer defaults.
 
 Basic view shows **Basic information**, **Motion capability** and **Extruder**. Advanced adds **Machine G-code**, **Notes**, **Axes / STEP** and **Collision**, and reveals additional fields in the basic tabs. Settings and source assets travel with projects and `.5machine` profiles. Cancel discards the entire edit, including changes in nested bed, tool and calibration dialogs. Saving a legacy single-part setup migrates it into the existing one-object, one-material, one-tool plate model and requires fresh slicing and validation.
