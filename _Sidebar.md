@@ -1,4 +1,4 @@
-**FiveAxisLab 0.4.0**
+**FiveAxisLab 0.4.1**
 
 - [Home](Home)
 - [Installation and quick start](Installation-and-Quick-Start)
@@ -23,3 +23,5 @@
 - [Tools and sequential printing](Tool-Changes-and-Sequential-Printing)
 - [Compute and GPU](Compute-and-GPU)
 - [Release 0.4.0](Release-0.4.0)
+
+- [0.4.1 release and downloads](https://github.com/858855/FiveAxisLab/releases/tag/v0.4.1)
