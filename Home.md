@@ -1,5 +1,7 @@
 # FiveAxisLab 0.4.0
 
+**[Download the Windows research build](https://github.com/858855/FiveAxisLab/releases/tag/v0.4.0)** — extract `FiveAxisLab-0.4.0-win64.zip` and run `FiveAxisLab.exe`. The release includes source and SHA-256 checksums.
+
 FiveAxisLab is an independent C++17 / Qt 6 desktop research slicer for continuous five-axis FFF and fixed-nozzle three-axis non-planar printing. The new plate workflow supports multiple objects/materials, installed tools/nozzles, explicit changes, sequential printing and CPU/CUDA/Vulkan execution.
 
 ![Native plate simulation](https://raw.githubusercontent.com/858855/FiveAxisLab/main/examples/reports/plate-preview.png)
