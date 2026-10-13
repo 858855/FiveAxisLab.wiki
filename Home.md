@@ -1,6 +1,8 @@
-# FiveAxisLab 0.4.0
+# FiveAxisLab 0.4.1
 
-**[Download the Windows research build](https://github.com/858855/FiveAxisLab/releases/tag/v0.4.0)** — extract `FiveAxisLab-0.4.0-win64.zip` and run `FiveAxisLab.exe`. The release includes source and SHA-256 checksums.
+**New in 0.4.1:** installed nozzle changes auto-fill both bead height and width with a minimum of half the diameter and a maximum of twice the diameter. For 0.8 mm this is 0.4–1.6 mm. All limits remain editable, and disabling auto-fill preserves custom limits through later changes. [Nozzle-limit controls](Plate-Jobs-and-Materials#automatic-bead-limits-041).
+
+**[Download the Windows research build](https://github.com/858855/FiveAxisLab/releases/tag/v0.4.1)** — extract `FiveAxisLab-0.4.1-win64.zip` and run `FiveAxisLab.exe`. The release includes source and SHA-256 checksums.
 
 FiveAxisLab is an independent C++17 / Qt 6 desktop research slicer for continuous five-axis FFF and fixed-nozzle three-axis non-planar printing. The new plate workflow supports multiple objects/materials, installed tools/nozzles, explicit changes, sequential printing and CPU/CUDA/Vulkan execution.
 
@@ -31,7 +33,7 @@ The native Prepare/Preview workspace retains Orca-style Quality, Strength, Speed
 
 ## Evidence
 
-The current suites pass 55 core, 33 plate, 12 native desktop and 11 Python checks (Qt counts include setup/cleanup). Sequential, shared-nozzle and two-tool jobs pass geometric checks and exported semantic replay. CUDA and Vulkan execute on an actual NVIDIA RTX 5090; current measurements favor CPU, so Auto retains CPU.
+The current suites pass 55 core, 33 plate, 13 native desktop and 11 Python checks (Qt counts include setup/cleanup). Sequential, shared-nozzle and two-tool jobs pass geometric checks and exported semantic replay. CUDA and Vulkan execute on an actual NVIDIA RTX 5090; current measurements favor CPU, so Auto retains CPU.
 
 Geometric simulation, controller interpretation, native firmware tests and physical printing are separate evidence. The new native Klipper rerun timed out at startup. AMD hardware and physical printing have not been qualified. Read the [release evidence](Release-0.4.0) and [validation ledger](Validation-and-Troubleshooting).
 
