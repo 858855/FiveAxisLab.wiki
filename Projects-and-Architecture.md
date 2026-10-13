@@ -1,3 +1,13 @@
+## Schema 2 plates and events (0.4.0)
+
+Projects store stable `PlateObject`, `MaterialProfile`, `ToolDefinition`, `NozzleProfile`, `MaterialAssignment`, `ToolChangeRecipe`, `JobEvent` and `ComputeSettings` identities. Every tool has its own CAD/dummy assembly and calibrated installed nozzle; identical source STEP assets are embedded once by SHA-256. Schema-1 projects migrate to one object/tool/material and require fresh validation. Changing material also invalidates structural results.
+
+Plate job events keep canonical physical carriage/joint coordinates. The active tool derives its TCP from its calibration; attachment changes do not move the carriage or apply offsets twice. Empty carriage, parked tools, docks, purge history and completed objects are explicit scene state. Backward scrubbing restores the full event prefix. Legacy single-part trajectories retain their TCP coordinate representation described below.
+
+Plate generation, scheduling/collision and export/replay live in [plate.cpp](https://github.com/858855/FiveAxisLab/blob/main/src/core/plate.cpp), [plate_collision.cpp](https://github.com/858855/FiveAxisLab/blob/main/src/core/plate_collision.cpp) and [plate_controllers.cpp](https://github.com/858855/FiveAxisLab/blob/main/src/core/plate_controllers.cpp). The bounded task pool and versioned plain-buffer GPU ABI are in [compute.h](https://github.com/858855/FiveAxisLab/blob/main/src/core/compute.h) and [compute_abi.h](https://github.com/858855/FiveAxisLab/blob/main/src/core/compute_abi.h). Final certification remains CPU-owned.
+
+[Plate model and controls](Plate-Jobs-and-Materials) · [Tool-change state and collision](Tool-Changes-and-Sequential-Printing) · [Compute and GPU](Compute-and-GPU)
+
 ## Save the whole research project
 
 A `.5axis` file is a versioned ZIP archive containing project JSON and embedded assets. It preserves geometry and placement, original toolhead STEP, assembly identities/meshes, machine setup and bodies, FEM fields/loads/material, process settings, profile guide, motion, and reports. Fixture CAD is embedded in the manifest.
