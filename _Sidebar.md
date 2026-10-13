@@ -1,4 +1,4 @@
-**FiveAxisLab 0.4.2**
+**FiveAxisLab 0.4.3**
 
 - [Home](Home)
 - [Installation and quick start](Installation-and-Quick-Start)
@@ -24,4 +24,4 @@
 - [Compute and GPU](Compute-and-GPU)
 - [Release 0.4.0](Release-0.4.0)
 
-- [0.4.2 release and downloads](https://github.com/858855/FiveAxisLab/releases/tag/v0.4.2)
+- [0.4.3 release and downloads](https://github.com/858855/FiveAxisLab/releases/tag/v0.4.3)
