@@ -1,4 +1,4 @@
-**FiveAxisLab 0.3.3**
+**FiveAxisLab 0.4.0**
 
 - [Home](Home)
 - [Installation and quick start](Installation-and-Quick-Start)
@@ -17,3 +17,9 @@
 
 [Source](https://github.com/858855/FiveAxisLab) · [Issues](https://github.com/858855/FiveAxisLab/issues)
 
+
+## Plate workflow
+- [Plate jobs and materials](Plate-Jobs-and-Materials)
+- [Tools and sequential printing](Tool-Changes-and-Sequential-Printing)
+- [Compute and GPU](Compute-and-GPU)
+- [Release 0.4.0](Release-0.4.0)
