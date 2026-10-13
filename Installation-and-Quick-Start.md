@@ -1,3 +1,7 @@
+## Version 0.4 plate workflow
+
+Open **Plate / tools** to configure multiple objects, material assignments, per-tool CAD/dummies, installed nozzles, change recipes, purge structures and complete-object order. Start with `examples/plate/sequential.5axis`, `shared-nozzle.5axis` or `two-tools.5axis`. These synthetic fixtures pass whole-job geometry and semantic replay, with native printer qualification still pending. [Plate jobs](Plate-Jobs-and-Materials) · [Tool changes](Tool-Changes-and-Sequential-Printing) · [Compute](Compute-and-GPU) · [Release evidence](Release-0.4.0).
+
 ## Windows source build
 
 The verified build is Windows x64 using the workspace-local MSYS2 UCRT64 SDK. Install Git and Python 3.14, provide internet access for the initial dependency fetch, and allow roughly 5 GB for the SDK and caches.
@@ -10,15 +14,15 @@ Set-Location FiveAxisLab
 python tools/bootstrap.py
 python tools/fetch_sources.py
 ./tools/build.ps1 -Test
-python -m unittest discover -s tests -p test_klipper_flow.py
+python -m unittest discover -s tests -p 'test_klipper*.py'
 python tools/package.py
 ```
 
 Bootstrap uses checksum-locked official packages without modifying a system SDK. The build script applies the recorded Eigen/MinGW compatibility edits and builds with CMake/Ninja. Inspect `configure.log` and `build.log` if it fails.
 
-Packaging produces `dist/FiveAxisLab-0.3.3-win64.zip` and the matching source archive. Extract the portable ZIP, then run `FiveAxisLab.exe`. The portable folder includes `fiveaxis_cli.exe`, runtime DLLs, Qt plugins, examples, controller integration, and notices. Python and the SDK are unnecessary for the packaged runtime. Keep the extracted folder intact.
+Packaging produces `dist/FiveAxisLab-0.4.0-win64.zip` and the matching source archive. Extract the portable ZIP, then run `FiveAxisLab.exe`. The portable folder includes `fiveaxis_cli.exe`, runtime DLLs, Qt plugins, examples, controller integration, and notices. Python and the SDK are unnecessary for the packaged runtime. Keep the extracted folder intact.
 
-**No GitHub binary release was published when this wiki was written.** A source ZIP downloaded from GitHub needs the build steps above.
+Check [GitHub Releases](https://github.com/858855/FiveAxisLab/releases) for the packaged research build. The GitHub automatic source ZIP needs the build steps above; the attached source package also includes the pinned dependency sources.
 
 For a development run, the SDK's `bin` directory must be on PATH so the built executables can find their DLLs. The portable package resolves its bundled runtime instead.
 
