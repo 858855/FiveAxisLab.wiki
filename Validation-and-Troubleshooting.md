@@ -1,3 +1,11 @@
+## Current 0.4.0 release
+
+**55 core, 33 plate, 12 native desktop and 11 Python checks pass; zero failures or skipped rows.** Qt totals include initialization/cleanup. The schema-2 sequential, shared-nozzle and two-tool fixtures pass complete modeled geometry and exported controller-semantic replay. Backward attachment/material/deposition restoration, thin obstacles, final-bead birth, offset changes, failed scheduling and conservative GPU/CPU parity are covered.
+
+Actual CUDA and Vulkan runs use an NVIDIA RTX 5090. Auto retains CPU because measured verified GPU execution adds cost. AMD hardware, induced driver/device reset and physical machine behavior remain unqualified. The new native Klipper rerun timed out at startup; historical native tests below do not establish toolchanger/feeder qualification.
+
+[Release 0.4.0 evidence](Release-0.4.0) · [Whole-job reports](https://github.com/858855/FiveAxisLab/tree/main/examples/reports) · [Compute measurements](Compute-and-GPU). The large curved-stress benchmark still reaches its configured runtime budget and remains uncertified.
+
 ## Evidence levels
 
 | Level | Meaning | Current boundary |
@@ -8,7 +16,7 @@
 | Native firmware/host batches | Pinned Klipper host and Linux-MCU tests | Virtual hardware; Duet native testing outstanding |
 | Physical printing | Calibrated machine and real material trials | **Not performed** |
 
-Version 0.3.3 reports **53 core cases + 9 native desktop workflows + 8 Python flow cases = 70 functional checks**, excluding Qt setup/cleanup rows. Portable runtime hashes and ZIP CRC checks passed; the packaged CLI also passed the existing reference's geometry and Duet semantic replay. These results do not certify every saved example.
+Historical version 0.3.3 reported **53 core cases + 9 native desktop workflows + 8 Python flow cases = 70 functional checks**, excluding Qt setup/cleanup rows. Portable runtime hashes and ZIP CRC checks passed; the packaged CLI also passed the existing reference's geometry and Duet semantic replay. These results do not certify every saved example.
 
 ## Example status
 
