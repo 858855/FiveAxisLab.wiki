@@ -1,3 +1,11 @@
+## Plate jobs and explicit changes (0.4.0)
+
+Plate export/replay reconstructs active tool, material, carriage coordinates, calibrated TCP, relative E, heating/waits, purge and every declared change movement. Duet selects tools with `Tn P0` so firmware does not repeat the already planned pickup/drop-off motion. Klipper maps explicit tool attachment, extruder activation, sensor confirmation and configured filament-slot I/O to the supplied `fiveaxis_tools.py` helper; `fiveaxis_flow.py` follows the active extruder. Generic/Marlin changes require a configured replay-supported profile. Unmodeled movement hidden in arbitrary macros blocks complete-job verification.
+
+Unload the old filament at its material temperature, select and heat the incoming route, then load, recover retraction and purge. Per-tool drive/heater mappings and nozzles are calibrated setup data. Pressure advance remains disabled in the research presets. Controller switching preserves geometry, materials and structural inputs while invalidating the affected trajectory/certificate.
+
+See [tool changes and sequential printing](Tool-Changes-and-Sequential-Printing) for the empty-carriage state, calibrated recipe examples, sensors, dock interfaces and purge geometry. [Release evidence](Release-0.4.0) separates semantic replay, historical firmware runs and physical-machine qualification; the new native Klipper startup rerun timed out.
+
 ## Select the output adapter
 
 | Machine mode | Supported output |
